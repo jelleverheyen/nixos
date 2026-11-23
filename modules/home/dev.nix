@@ -8,6 +8,7 @@
     # NixOS
     nixd # LSP
     nixfmt # Formatter
+    gh
 
     dotnet-sdk_9
 
