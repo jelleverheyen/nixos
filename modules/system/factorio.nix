@@ -11,7 +11,8 @@ let
   # Edits to the stock example files; the world is created from them.
   mapGenSettings = pkgs.runCommand "map-gen-settings.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
     jq '.starting_area = 2
-        | .autoplace_controls."enemy-base" = { frequency: 0.5, size: 0.5 }' \
+        | reduce ("coal", "stone", "copper-ore", "iron-ore", "uranium-ore", "crude-oil") as $r
+            (.; .autoplace_controls[$r] |= (.richness = 1.5 | .size = 1.5))' \
       ${data}/map-gen-settings.example.json > $out
   '';
   mapSettings = pkgs.runCommand "map-settings.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
