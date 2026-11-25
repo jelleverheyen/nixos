@@ -35,7 +35,10 @@ in
     requireUserVerification = true; # players must have a valid factorio.com account
     autosave-interval = 5; # minutes
     nonBlockingSaving = true;
-    # allowedPlayers = [ "friend-username" ];
+    allowedPlayers = [
+      "vinoyl"
+      "imrse"
+    ];
   };
 
   # Wait for a working network: auth.factorio.com must resolve at startup
