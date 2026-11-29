@@ -8,6 +8,7 @@
     ./ai.nix
     ./desktop
     ./zen-browser.nix
+    ./network.nix
   ];
 
   fonts = {
