@@ -9,6 +9,7 @@
     ./office.nix
     ./3d.nix
     ./brightness.nix
+    ./wifi-watch.nix
 
     ./fish.nix
     ./terminal.nix
