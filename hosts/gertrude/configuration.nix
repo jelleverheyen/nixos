@@ -51,6 +51,22 @@
   # Regulatory database so the kernel can apply the CH domain properly
   hardware.wirelessRegulatoryDatabase = true;
 
+  # MT7922 firmware power saving (runtime PM + deep sleep) puts the chip to
+  # sleep between packets and adds latency. The driver only exposes these via
+  # debugfs, so switch them off whenever the Wi-Fi interface appears.
+  systemd.services.mt7921-disable-pm = {
+    description = "Disable MT7922 Wi-Fi runtime power management";
+    wantedBy = [ "sys-subsystem-net-devices-wlp15s0.device" ];
+    after = [ "sys-subsystem-net-devices-wlp15s0.device" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      for d in /sys/kernel/debug/ieee80211/phy*/mt76; do
+        [ -e "$d/runtime-pm" ] && echo 0 > "$d/runtime-pm"
+        [ -e "$d/deep-sleep" ] && echo 0 > "$d/deep-sleep"
+      done
+    '';
+  };
+
   boot.supportedFilesystems = [ "ntfs" ];
 
   fileSystems."/data" = {
