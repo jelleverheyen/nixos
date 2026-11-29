@@ -6,11 +6,22 @@
 let
   brightness = pkgs.writeShellApplication {
     name = "brightness";
-    runtimeInputs = [ pkgs.ddcutil ];
+    runtimeInputs = with pkgs; [
+      ddcutil
+      util-linux # flock
+    ];
     text = ''
       value=''${1:-}
       if [[ ! $value =~ ^[+-]?[0-9]{1,3}$ ]]; then
         echo "Usage: brightness <0-100 | +N | -N>" >&2
+        exit 1
+      fi
+
+      # One change at a time: a held brightness key repeats faster than DDC/CI
+      # can keep up (~0.5 s per change), so skip presses instead of queueing them.
+      exec 9>"''${XDG_RUNTIME_DIR:-/tmp}/brightness.lock"
+      if ! flock -n 9; then
+        echo "A brightness change is already running" >&2
         exit 1
       fi
 

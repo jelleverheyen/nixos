@@ -203,11 +203,13 @@ in
           "$mod, mouse:273, resizewindow"
         ];
 
-        # volume (repeat while held)
+        # volume and monitor brightness (repeat while held)
         bindel = [
           ", XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
           ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
           ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+          ", XF86MonBrightnessUp, exec, brightness +10"
+          ", XF86MonBrightnessDown, exec, brightness -10"
         ];
 
         # media keys (work while locked)
