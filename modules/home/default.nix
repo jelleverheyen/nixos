@@ -10,6 +10,7 @@
     ./3d.nix
     ./brightness.nix
     ./wifi-watch.nix
+    ./wifi-prefer-5ghz.nix
 
     ./fish.nix
     ./terminal.nix
