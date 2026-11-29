@@ -39,7 +39,17 @@
       "coretemp"
       "cpuid"
     ];
+
+    extraModprobeConfig = ''
+      # Onboard MT7922 wifi: avoid PCIe ASPM-related firmware timeouts/drops
+      options mt7921e disable_aspm=1
+      # Set a real regulatory domain instead of the generic world domain (00)
+      options cfg80211 ieee80211_regdom=CH
+    '';
   };
+
+  # Regulatory database so the kernel can apply the CH domain properly
+  hardware.wirelessRegulatoryDatabase = true;
 
   boot.supportedFilesystems = [ "ntfs" ];
 
