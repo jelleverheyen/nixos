@@ -8,15 +8,8 @@
   imports = [
     ./hardware-configuration.nix
     ./wifi-shaping.nix
+    ../../modules/system/audio/scarlett-solo.nix
   ];
-
-  systemd.user.services.pipewire.environment = {
-    ALSA_CONFIG_UCM2 = "/etc/alsa/ucm2";
-  };
-
-  systemd.user.services.wireplumber.environment = {
-    ALSA_CONFIG_UCM2 = "/etc/alsa/ucm2";
-  };
 
   nixpkgs.overlays = [
     inputs.nix-claude-code.overlays.default
