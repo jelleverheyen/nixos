@@ -7,6 +7,7 @@
   ];
   imports = [
     ./hardware-configuration.nix
+    ./wifi-shaping.nix
   ];
 
   systemd.user.services.pipewire.environment = {
